@@ -80,6 +80,7 @@ Run without installing:
 ```bash
 npx ace-receipts demo
 npx ace-receipts scan-workflows
+npx ace-receipts report
 git diff | npx ace-receipts check --diff
 npx ace-receipts check --file path/to/file
 ```
@@ -147,6 +148,22 @@ Reads a unified diff from stdin, or from `git diff` if stdin is empty, then appl
 | Medium | config, Docker, CI, or manifest files touched |
 | Medium | large diff (over 500 changed lines or 20 files) |
 | Low | docs only or tests only (these pass) |
+
+## report
+
+One receipt answers "can this change merge". One report answers "what is the governance posture of this repository", for a reviewer, a security lead, or a client.
+
+```bash
+npx ace-receipts report
+npx ace-receipts report --format json
+```
+
+`report` scans every workflow in the repo, aggregates the findings with the same fail-closed logic as a single receipt, and writes a shareable governance report to `.ace/reports/`:
+
+- `.ace/reports/governance-report.md`
+- `.ace/reports/governance-report.json`
+
+The report carries the overall posture (verdict, gate, proof, risk, permission, closeout), severity totals, a per-workflow inventory (which workflows use AI, and their verdict, riskiest first), the findings, and the next actions. The exit code mirrors the posture verdict, so CI can gate on the report too.
 
 ## Receipt schema
 
@@ -249,6 +266,14 @@ Most AI tools generate output. ACE Receipts asks what should be allowed to happe
 A receipt is a small operational record: what was seen, what was proven, what is risky, what is allowed, and what must happen before action.
 
 No receipt, no passage.
+
+## Pro / Governance Pack (in progress)
+
+The CLI and the Action are free, and they stay free.
+
+For teams under audit or the EU AI Act, a **Governance Pro Pack** is in the works: hardened `.ace/policy.yml` templates, and a crosswalk from each rule to the OWASP LLM Top 10 and EU AI Act articles, so a scan result maps straight to the framework a reviewer or auditor asks about.
+
+Want it for your team? [Open an issue](https://github.com/monkidy/ace-receipts/issues/new) or [sponsor the project](https://github.com/sponsors/monkidy).
 
 ## License
 
